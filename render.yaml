@@ -1,0 +1,14 @@
+services:
+  - type: worker
+    name: accountability-bot
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bot.py
+    envVars:
+      - key: DISCORD_TOKEN
+        sync: false
+    disk:
+      name: accountability-data
+      mountPath: /data
+      sizeGB: 1
